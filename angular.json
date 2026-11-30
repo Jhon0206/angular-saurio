@@ -79,7 +79,8 @@
           "builder": "angular-cli-ghpages:deploy",
           "options": {
             "baseHref": "/angular-saurio/",
-            "project": "angular-saurio"
+            "project": "angular-saurio",
+            "repo": "https://github.com/Jhon0206/angular-saurio.git"
           }
         }
       }
