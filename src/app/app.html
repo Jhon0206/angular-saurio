@@ -1,5 +1,73 @@
-<h1>{{ title() }}</h1>
-<hr>
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis temporibus nihil corporis perferendis? Facere
-  quod possimus ratione alias, omnis deserunt.</p>
+<main class="page">
+  <div class="content">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Saurio home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="favicon.ico" alt="" srcset="">
+        </span>
+        <span>Angular Saurio<span class="brand-period">.</span></span>
+      </a>
+      <div class="snapshot-label">
+        <span class="status-dot" aria-hidden="true"></span>
+        CLIENT-SIDE SNAPSHOT
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DIGITAL ENVIRONMENT</p>
+      <h1 id="page-title">A little more about <span>your system.</span></h1>
+      <p class="intro-copy">
+        The essentials about this device and the browser you're using right now.
+      </p>
+    </section>
+
+    <section class="angular-card" aria-label="Angular version">
+      <div class="angular-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 3 4.5 10l3 24L24 45l16.5-11 3-24L24 3Z" fill="currentColor" />
+          <path d="m24 10-12 27h4.8l2.4-6h9.6l2.4 6H36L24 10Zm0 9 3 8h-6l3-8Z" fill="#10111B" />
+        </svg>
+      </div>
+      <div class="angular-copy">
+        <p class="card-eyebrow">POWERED BY</p>
+        <h2>Angular</h2>
+        <p>Application framework</p>
+      </div>
+      <div class="version-block">
+        <span class="version-label">VERSION</span>
+        <span class="version-number">{{ angularVersion }}</span>
+      </div>
+    </section>
+
+    <section class="details-section" aria-labelledby="details-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE DETAILS</p>
+          <h2 id="details-title">System overview</h2>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        @for (detail of systemDetails; track detail.label; let index = $index) {
+          <article class="detail-card">
+            <div class="detail-topline">
+              <span class="detail-index">0{{ index + 1 }}</span>
+              <span class="detail-indicator" aria-hidden="true"></span>
+            </div>
+            <h3>{{ detail.label }}</h3>
+            <p class="detail-value">{{ detail.value }}</p>
+            <p class="detail-description">{{ detail.description }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-mark" aria-hidden="true">*</span>
+      <p>Collected locally in your browser. Nothing is sent anywhere.</p>
+      <span class="footer-tag">ANGULAR SAURIO / SYSTEMS</span>
+    </footer>
+  </div>
+</main>
+
 <router-outlet />
